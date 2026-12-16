@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Com's Shitty Revival</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">COM'S</div>
+
+    <nav>
+        <a href="#">Play</a>
+        <a href="#">About</a>
+        <a href="#">Platforms</a>
+    </nav>
+
+    <div class="login">
+        <input id="loginUser" placeholder="Username">
+        <input id="loginPass" type="password" placeholder="Password">
+        <button onclick="login()">Log In</button>
+    </div>
+</header>
+
+<main>
+    <section class="branding">
+        <h1>COM'S</h1>
+        <h2>Powering Imagination</h2>
+    </section>
+
+    <section class="signup">
+        <h2>Sign up and start having fun!</h2>
+
+        <form id="signupForm">
+            <label>Birthday</label>
+
+            <div class="birthday">
+                <select id="month" required>
+                    <option value="">Month</option>
+                    <option>January</option>
+                    <option>February</option>
+                    <option>March</option>
+                    <option>April</option>
+                    <option>May</option>
+                    <option>June</option>
+                    <option>July</option>
+                    <option>August</option>
+                    <option>September</option>
+                    <option>October</option>
+                    <option>November</option>
+                    <option>December</option>
+                </select>
+
+                <select id="day" required>
+                    <option value="">Day</option>
+                </select>
+
+                <select id="year" required>
+                    <option value="">Year</option>
+                </select>
+            </div>
+
+            <input id="username" placeholder="Username" minlength="3" maxlength="20" required>
+
+            <input id="password" type="password"
+                placeholder="Password (minimum 8 characters)"
+                minlength="8" required>
+
+            <input id="confirmPassword" type="password"
+                placeholder="Confirm password" required>
+
+            <label class="terms">
+                <input type="checkbox" id="terms" required>
+                I agree to the Terms of Use and Privacy Policy.
+            </label>
+
+            <button class="register" type="submit">Sign Up</button>
+
+            <p id="message"></p>
+        </form>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

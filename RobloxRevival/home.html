@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COM'S REVIVAL</title>
+
+<style>
+* { box-sizing:border-box; }
+
+body {
+    margin:0;
+    background:#191a1f;
+    color:#eee;
+    font-family:Arial, sans-serif;
+}
+
+header {
+    height:55px;
+    background:#111216;
+    border-bottom:1px solid #303139;
+    display:flex;
+    align-items:center;
+    padding:0 28px;
+    gap:35px;
+    position:sticky;
+    top:0;
+}
+
+.logo {
+    font-size:25px;
+    font-weight:900;
+    color:white;
+    letter-spacing:-1px;
+}
+
+.logo span { color:#00a2ff; }
+
+nav {
+    display:flex;
+    gap:28px;
+}
+
+nav a {
+    color:#ccc;
+    text-decoration:none;
+    font-size:14px;
+}
+
+nav a:hover { color:#00a2ff; }
+
+.search {
+    margin-left:auto;
+    width:250px;
+    padding:9px 12px;
+    border:1px solid #393a42;
+    border-radius:4px;
+    background:#25262d;
+    color:white;
+    outline:none;
+}
+
+.account {
+    background:none;
+    border:0;
+    color:white;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.layout {
+    display:flex;
+    min-height:calc(100vh - 55px);
+}
+
+aside {
+    width:205px;
+    flex-shrink:0;
+    background:#15161a;
+    border-right:1px solid #303139;
+    padding:20px 12px;
+}
+
+.group-title {
+    color:#777b85;
+    font-size:11px;
+    font-weight:bold;
+    padding:12px 10px 8px;
+    text-transform:uppercase;
+}
+
+.side {
+    display:block;
+    width:100%;
+    padding:11px;
+    border:0;
+    border-radius:4px;
+    background:transparent;
+    color:#c9c9ce;
+    text-align:left;
+    font-size:14px;
+    cursor:pointer;
+}
+
+.side:hover {
+    background:#292a31;
+    color:white;
+}
+
+.side.active {
+    background:#292a31;
+    color:#00a2ff;
+    border-left:3px solid #00a2ff;
+}
+
+main {
+    flex:1;
+    padding:35px 40px;
+    max-width:1200px;
+}
+
+.page { display:none; }
+.page.active { display:block; }
+
+h1 {
+    font-size:25px;
+    font-weight:600;
+    margin:0 0 8px;
+}
+
+.subtitle {
+    color:#858791;
+    font-size:14px;
+    margin-bottom:30px;
+}
+
+.panel {
+    background:#202127;
+    border:1px solid #34353d;
+    border-radius:5px;
+    padding:22px;
+    margin-bottom:18px;
+}
+
+.panel h2 {
+    font-size:16px;
+    margin:0 0 12px;
+}
+
+.panel p {
+    color:#aaaab3;
+    font-size:14px;
+    line-height:1.6;
+}
+
+.blue-button {
+    background:#0078c8;
+    color:white;
+    border:0;
+    border-radius:4px;
+    padding:9px 16px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.blue-button:hover { background:#0095ed; }
+
+.profile-menu {
+    display:none;
+    position:absolute;
+    right:20px;
+    top:48px;
+    background:#24252c;
+    border:1px solid #41424b;
+    width:170px;
+    padding:6px;
+    z-index:5;
+}
+
+.profile-menu button {
+    display:block;
+    width:100%;
+    background:none;
+    color:white;
+    border:0;
+    text-align:left;
+    padding:11px;
+    cursor:pointer;
+}
+
+.profile-menu button:hover { background:#35363f; }
+
+@media(max-width:700px) {
+    header { padding:0 12px; gap:12px; }
+    nav { display:none; }
+    .search { width:100px; }
+    aside { width:65px; padding:12px 5px; }
+    .group-title { display:none; }
+    .side { font-size:0; text-align:center; padding:13px 3px; }
+    .side::first-letter { font-size:18px; }
+    main { padding:25px 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">COM'S<span>.</span></div>
+
+    <nav>
+        <a href="#" onclick="openPage('home')">Home</a>
+        <a href="#" onclick="openPage('profile')">Profile</a>
+        <a href="#" onclick="openPage('about')">About</a>
+    </nav>
+
+    <input class="search" placeholder="Search COM'S">
+
+    <button class="account" onclick="toggleMenu()" id="accountName">
+        Account ▾
+    </button>
+
+    <div class="profile-menu" id="profileMenu">
+        <button onclick="openPage('profile')">My Profile</button>
+        <button onclick="openPage('settings')">Settings</button>
+        <button onclick="logout()">Log Out</button>
+    </div>
+</header>
+
+<div class="layout">
+
+<aside>
+    <div class="group-title">Navigation</div>
+    <button class="side active" onclick="openPage('home',this)">⌂ Home</button>
+    <button class="side" onclick="openPage('profile',this)">♙ Profile</button>
+    <button class="side" onclick="openPage('messages',this)">✉ Messages</button>
+    <button class="side" onclick="openPage('friends',this)">♧ Friends</button>
+
+    <div class="group-title">Account</div>
+    <button class="side" onclick="openPage('settings',this)">⚙ Settings</button>
+</aside>
+
+<main>
+
+<div class="page active" id="home">
+    <h1>Home</h1>
+    <div class="subtitle">Welcome to COM'S REVIVAL.</div>
+
+    <div class="panel">
+        <h2>Welcome back, <span id="welcomeName">Player</span>.</h2>
+        <p>Your COM'S account is ready. Explore the platform and manage your account from the navigation menu.</p>
+    </div>
+
+    <div class="panel">
+        <h2>COM'S REVIVAL</h2>
+        <p>A community platform built around creativity, experiences, and friends.</p>
+    </div>
+</div>
+
+<div class="page" id="profile">
+    <h1>Profile</h1>
+    <div class="subtitle">Your account information.</div>
+    <div class="panel">
+        <h2 id="profileName">Player</h2>
+        <p>COM'S REVIVAL member</p>
+    </div>
+</div>
+
+<div class="page" id="messages">
+    <h1>Messages</h1>
+    <div class="subtitle">Your conversations.</div>
+    <div class="panel">
+        <p>You don't have any messages yet.</p>
+    </div>
+</div>
+
+<div class="page" id="friends">
+    <h1>Friends</h1>
+    <div class="subtitle">Your connections.</div>
+    <div class="panel">
+        <p>Your friends list will appear here.</p>
+    </div>
+</div>
+
+<div class="page" id="about">
+    <h1>About COM'S</h1>
+    <div class="subtitle">Powering Imagination.</div>
+    <div class="panel">
+        <h2>COM'S REVIVAL</h2>
+        <p>An independent community platform.</p>
+    </div>
+</div>
+
+<div class="page" id="settings">
+    <h1>Settings</h1>
+    <div class="subtitle">Manage your account.</div>
+    <div class="panel">
+        <h2>Account</h2>
+        <p>Username: <b id="settingsName">Player</b></p>
+        <button class="blue-button" onclick="logout()">Log Out</button>
+    </div>
+</div>
+
+</main>
+</div>
+
+<script>
+const username = sessionStorage.getItem("comsUsername") || "Player";
+
+document.getElementById("welcomeName").textContent = username;
+document.getElementById("profileName").textContent = username;
+document.getElementById("settingsName").textContent = username;
+document.getElementById("accountName").textContent = username + " ▾";
+
+function openPage(name, button) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(name).classList.add("active");
+
+    document.querySelectorAll(".side").forEach(item => {
+        item.classList.remove("active");
+    });
+
+    if (button) button.classList.add("active");
+
+    document.getElementById("profileMenu").style.display = "none";
+}
+
+function toggleMenu() {
+    const menu = document.getElementById("profileMenu");
+    menu.style.display =
+        menu.style.display === "block" ? "none" : "block";
+}
+
+function logout() {
+    sessionStorage.removeItem("comsUsername");
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
